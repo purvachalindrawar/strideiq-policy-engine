@@ -1,0 +1,36 @@
+[
+  {
+    "id": "r1",
+    "name": "reject_alcohol",
+    "active": true,
+    "conditions": [
+      {"field": "category", "op": "==", "value": "Alcohol"}
+    ],
+    "actions": ["reject"],
+    "priority": 50,
+    "order": 1
+  },
+  {
+    "id": "r2",
+    "name": "flag_overtime_meal",
+    "active": true,
+    "conditions": [
+      {"field": "amount", "op": ">", "value": 200},
+      {"field": "working_hours", "op": ">", "value": 12}
+    ],
+    "actions": ["flag"],
+    "priority": 40,
+    "order": 2
+  },
+  {
+    "id": "r3",
+    "name": "require_approval_large",
+    "active": true,
+    "conditions": [
+      {"field": "amount", "op": ">=", "value": 5000}
+    ],
+    "actions": ["require_approval"],
+    "priority": 30,
+    "order": 3
+  }
+]
